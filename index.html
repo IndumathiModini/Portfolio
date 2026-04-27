@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modini Indumathi | Portfolio</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+    }
+
+    header {
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    h1 {
+      font-size: 40px;
+      color: #38bdf8;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      background: #020617;
+      padding: 15px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    nav a {
+      color: #94a3b8;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      color: #38bdf8;
+    }
+
+    section {
+      padding: 40px 20px;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    h2 {
+      color: #38bdf8;
+    }
+
+    .card {
+      background: #020617;
+      padding: 20px;
+      margin: 15px 0;
+      border-radius: 10px;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .card:hover {
+      transform: scale(1.03);
+      box-shadow: 0 0 15px rgba(56, 189, 248, 0.3);
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #020617;
+    }
+
+    a {
+      color: #38bdf8;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#achievements">Achievements</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <!-- HERO -->
+  <header>
+    <h1>Modini Indumathi</h1>
+    <p id="typing"></p>
+  </header>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <h2>About Me</h2>
+    <div class="card">
+      <p>
+        I am an Electronics Engineering student passionate about VLSI Design and Software Development.
+        I love building projects that combine hardware and software.
+      </p>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <h2>Projects</h2>
+
+    <div class="card">
+      <h3>Smart Pedestrian Crossing System</h3>
+      <p>Designed using Verilog FSM for intelligent pedestrian signal control.</p>
+    </div>
+
+    <div class="card">
+      <h3>Smart Parking System</h3>
+      <p>IoT-based parking detection using sensors and Arduino.</p>
+    </div>
+
+    <div class="card">
+      <h3>Smart Charger Using Solar Energy</h3>
+      <p>Designed a system to charge mobile devices using renewable solar energy.</p>
+    </div>
+
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="card">
+      <p>C, Python, Verilog, HTML, CSS, JavaScript</p>
+    </div>
+  </section>
+
+  <!-- ACHIEVEMENTS -->
+  <section id="achievements">
+    <h2>Achievements</h2>
+
+    <div class="card">
+      <h3>Smart India Hackathon</h3>
+      <p>Participated in Smart India Hackathon, solving real-world problems in a competitive team environment.</p>
+    </div>
+
+    <div class="card">
+      <h3>Quantum Valley Hackathon</h3>
+      <p>Participated in Quantum Valley Hackathon, gaining exposure to advanced technologies and innovation.</p>
+    </div>
+
+    <div class="card">
+      <h3>Student Coordinator - LNIT Summit</h3>
+      <p>Served as a Student Coordinator for a 3-day technical summit, managing events and leading coordination activities.</p>
+    </div>
+
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <h2>Contact</h2>
+    <div class="card">
+      <p>Email: indumodini029@gmail.com</p>
+      <p>GitHub: <a href="https://github.com/IndumathiModini" target="_blank">github.com/IndumathiModini</a></p>
+      <p>LinkedIn: <a href="https://www.linkedin.com/in/modini-indumathi-085998378/" target="_blank">View Profile</a></p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 Modini Indumathi</p>
+  </footer>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    const text = ["Electronics Engineering Student", "VLSI Enthusiast", "Aspiring Software Engineer"];
+    let i = 0;
+    let j = 0;
+    let current = "";
+    let isDeleting = false;
+
+    function type() {
+      current = text[i];
+
+      if (!isDeleting) {
+        document.getElementById("typing").innerHTML = current.substring(0, j++);
+        if (j > current.length) {
+          isDeleting = true;
+          setTimeout(type, 1000);
+          return;
+        }
+      } else {
+        document.getElementById("typing").innerHTML = current.substring(0, j--);
+        if (j === 0) {
+          isDeleting = false;
+          i = (i + 1) % text.length;
+        }
+      }
+
+      setTimeout(type, isDeleting ? 50 : 100);
+    }
+
+    type();
+  </script>
+
+</body>
+</html>
